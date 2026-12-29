@@ -781,6 +781,259 @@ footer.site a:hover { color: var(--accent); }
   .hero-lab { grid-template-columns: 1fr; }
   .stat { border-right: 0; border-bottom: 1px solid var(--line); }
 }
+
+/* ==========================================================================
+   FAMEMU HARDWARE PLATE SYSTEM — Zero-Gap Machined Grid (No SaaS Cards)
+   Sharp 0–2px hardware corners · 1px chassis rules · Bespoke Bus Schematics
+   ========================================================================== */
+:root {
+  --plate-bg: #101113;
+  --plate-surface: #15171A;
+  --plate-head: #1C1E23;
+  --rule: rgba(245, 245, 243, 0.16);
+  --rule-strong: rgba(245, 245, 243, 0.34);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #EFECE4;
+    --bg2: #F7F5EF;
+    --bg3: #E5E1D6;
+    --plate-bg: #F7F5EF;
+    --plate-surface: #F7F5EF;
+    --plate-head: #E6E2D7;
+    --rule: rgba(17, 18, 20, 0.18);
+    --rule-strong: #111214;
+    --header-bg: rgba(239, 236, 228, 0.96);
+  }
+}
+:root[data-theme="light"] {
+  --bg: #EFECE4;
+  --bg2: #F7F5EF;
+  --bg3: #E5E1D6;
+  --plate-bg: #F7F5EF;
+  --plate-surface: #F7F5EF;
+  --plate-head: #E6E2D7;
+  --rule: rgba(17, 18, 20, 0.18);
+  --rule-strong: #111214;
+  --header-bg: rgba(239, 236, 228, 0.96);
+}
+
+.brand-code {
+  font: 500 11px/1 var(--mono);
+  color: var(--dim);
+  letter-spacing: 0.08em;
+  margin-left: 4px;
+}
+header.site { border-bottom: 1px solid var(--rule-strong); }
+.btn, header.site .theme-toggle { border-radius: 2px; }
+
+main.wrap {
+  padding-top: 28px;
+  display: grid;
+  gap: 24px;
+}
+.plate {
+  padding: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  background: var(--plate-surface);
+}
+.plate-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 9px 16px;
+  background: var(--plate-head);
+  border-bottom: 1px solid var(--rule-strong);
+  font: 600 10.5px/1.3 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.plate-head span:last-child { color: var(--dim); font-weight: 500; }
+
+.plate-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+}
+.plate-cell {
+  padding: clamp(22px, 3vw, 34px);
+  min-width: 0;
+}
+.plate-split > .plate-cell:first-child {
+  border-right: 1px solid var(--rule);
+}
+.hero-copy-cell h1 {
+  font-family: var(--font-github);
+  font-weight: 700;
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -0.036em;
+  margin: 0;
+}
+.hero-copy-cell .sub {
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--dim);
+  margin-top: 16px;
+  max-width: 48ch;
+}
+.hero-copy-cell .cta { margin-top: 24px; }
+
+/* Inline SVG Hardware Schematic */
+.schematic-cell {
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.schematic-caption {
+  display: flex;
+  justify-content: space-between;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  margin-bottom: 12px;
+}
+.bus-svg { width: 100%; height: auto; display: block; }
+.bus-svg .s-box { fill: var(--plate-surface); stroke: var(--rule-strong); stroke-width: 1.2; }
+.bus-svg .s-box-hi { fill: var(--plate-surface); stroke: var(--accent); stroke-width: 1.6; }
+.bus-svg .s-wire { fill: none; stroke: var(--rule-strong); stroke-width: 1.4; }
+.bus-svg .s-wire-hi { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.bus-svg .s-div { stroke: var(--rule); stroke-width: 1; }
+.bus-svg .s-node { fill: var(--text); }
+.bus-svg .s-arrow { fill: var(--accent); }
+.bus-svg .s-tag { font: 700 9.5px var(--mono); fill: var(--accent); letter-spacing: 0.08em; }
+.bus-svg .s-lbl { font: 700 10.5px var(--mono); fill: var(--text); }
+.bus-svg .s-sub { font: 500 9.5px var(--mono); fill: var(--dim); }
+
+/* Zero-gap Cartridge Contact Sheet */
+.cart-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cart-slot {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-right: 1px solid var(--rule);
+  color: var(--text);
+  text-decoration: none;
+  transition: background var(--ease);
+}
+.cart-slot:last-child { border-right: 0; }
+.cart-slot:hover { background: var(--bg); text-decoration: none; }
+.cart-slot-meta {
+  display: flex;
+  justify-content: space-between;
+  font: 600 10.5px/1 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  margin-bottom: 10px;
+}
+.cart-bezel {
+  background: #08090B;
+  border: 1px solid var(--rule-strong);
+  padding: 6px;
+  margin-bottom: 12px;
+}
+.cart-bezel img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.cart-slot-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: auto;
+}
+.cart-slot-foot strong {
+  display: block;
+  font-family: var(--font-github);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.cart-slot-foot span { display: block; font-size: 12.5px; color: var(--dim); margin-top: 2px; }
+.cart-launch {
+  font: 700 11px/1 var(--mono) !important;
+  color: var(--accent) !important;
+  white-space: nowrap;
+}
+
+/* Hardware Architecture Datasheet Table */
+.table-wrap { overflow-x: auto; }
+.spec-sheet {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.spec-sheet th, .spec-sheet td {
+  padding: 13px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+}
+.spec-sheet th:last-child, .spec-sheet td:last-child { border-right: 0; }
+.spec-sheet tbody tr:last-child th, .spec-sheet tbody tr:last-child td { border-bottom: 0; }
+.spec-sheet thead th {
+  font: 700 11px/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  background: var(--bg);
+  color: var(--text);
+}
+.spec-sheet tbody th {
+  font: 600 12px/1.4 var(--mono);
+  color: var(--dim);
+  white-space: nowrap;
+  width: 165px;
+}
+.spec-sheet td { color: var(--text); line-height: 1.5; }
+
+/* ABI Split */
+.abi-code-cell { background: #0C0D0F; color: #F5F5F3; }
+.abi-code-cell pre {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #F5F5F3;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+.abi-code-cell .k { color: #FF785A; }
+.abi-code-cell .c { color: #8A8F99; }
+.abi-note { font-size: 14px; color: var(--dim); line-height: 1.6; margin-bottom: 16px; }
+.link-ledger { list-style: none; border-top: 1px solid var(--rule); }
+.link-ledger li { border-bottom: 1px solid var(--rule); }
+.link-ledger a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 2px;
+  font-size: 13.5px;
+  color: var(--text);
+  font-weight: 500;
+}
+.link-ledger a span:last-child { font: 500 11.5px/1 var(--mono); color: var(--accent); }
+.link-ledger a:hover { text-decoration: none; color: var(--accent); }
+
+@media (max-width: 960px) {
+  .plate-split, .cart-matrix { grid-template-columns: 1fr; }
+  .plate-split > .plate-cell:first-child { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .cart-slot { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .cart-slot:last-child { border-bottom: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

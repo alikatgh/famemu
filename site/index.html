@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ember — fantasy consoles with real-hardware soul</title>
-<meta name="description" content="Play Rocket Rush on three generations of Ember. Explore the open-source Ember 8 and Ember 16 engines.">
+<title>Ember — Clean-room 8, 16, and 32-bit cartridge cores</title>
+<meta name="description" content="Three clean-room cartridge cores behind one shared C ABI. Play Rocket Rush on Ember 8, Ember 16, and Ember 32, or inspect the CI-gated verification matrix.">
 <link rel="canonical" href="https://ember.famemu.aulenor.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ember — fantasy consoles with real-hardware soul">
-<meta property="og:description" content="Play Rocket Rush on three generations of Ember. Explore the open-source Ember 8 and Ember 16 engines.">
+<meta property="og:title" content="Ember — Clean-room 8, 16, and 32-bit cartridge cores">
+<meta property="og:description" content="Three clean-room cartridge cores behind one shared C ABI. Verified frame-by-frame against reference silicon.">
 <meta property="og:url" content="https://ember.famemu.aulenor.com/">
 <meta property="og:image" content="https://ember.famemu.aulenor.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ember.famemu.aulenor.com/og.png">
-<link rel="stylesheet" href="style.css?v=famemu-sys-2">
+<link rel="stylesheet" href="style.css?v=plate-1">
 <script>
   const saved = localStorage.getItem("ember-theme");
   if (saved) document.documentElement.dataset.theme = saved;
@@ -31,20 +31,20 @@
 <header class="site">
   <div class="wrap">
     <div class="header-bar">
-      <a class="brand" href="./"><img class="brandmark" src="favicon.svg" width="20" height="20" alt=""> ember</a>
+      <a class="brand" href="./"><img class="brandmark" src="favicon.svg" width="18" height="18" alt=""> ember<span class="brand-code">/CORE</span></a>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">Theme</button>
     </div>
     <details class="site-menu" open>
       <summary>Menu <svg class="menu-icon" viewBox="0 0 18 18" aria-hidden="true"><path class="menu-open" d="M3 4h12M3 9h12M3 14h12"/><path class="menu-close" d="m4 4 10 10M14 4 4 14"/></svg></summary>
       <nav class="top" aria-label="Main navigation">
-      <a href="#consoles">Consoles</a>
-      <a href="#how">How it works</a>
-      <a href="state.html">State</a>
-      <a href="https://play.famemu.aulenor.com/">Game Store ↗</a>
-      <a href="https://play.famemu.aulenor.com/modes">Modes &amp; Maker ↗</a>
-      <a href="https://famemu.aulenor.com/docs/">Docs ↗</a>
-      <a href="https://play.famemu.aulenor.com/developers">Developer Portal ↗</a>
-      <a href="https://github.com/alikatgh/famemu">Source</a>
+        <a href="#flights">Cartridges</a>
+        <a href="#datasheet">Spec Sheet</a>
+        <a href="#abi">C ABI</a>
+        <a href="state.html">CI State</a>
+        <a href="https://play.famemu.aulenor.com/">Store ↗</a>
+        <a href="https://play.famemu.aulenor.com/modes">Modes ↗</a>
+        <a href="https://famemu.aulenor.com/docs/">Docs ↗</a>
+        <a href="https://github.com/alikatgh/famemu">Source ↗</a>
       </nav>
     </details>
   </div>
@@ -62,7 +62,6 @@
     if (compact.matches && menu.contains(focused)) summary.focus();
     else if (!compact.matches && focused === summary) nav.querySelector("a").focus();
   };
-  // Keep links available without scripts; enhance the narrow layout on load.
   syncMenu();
   compact.addEventListener("change", syncMenu);
   menu.addEventListener("keydown", event => {
@@ -81,142 +80,199 @@
 
 <main class="wrap" id="main">
 
-  <div class="hero hero-lab">
-    <div>
-      <p class="kicker">FAMEMU SILICON LAB / EMBER 8 · 16 · 32</p>
-      <h1>Build for the<br>cartridge era.</h1>
-      <p class="sub">Fly the same mission across three clean-room hardware generations. Every Ember core shares one tiny C interface and is verified frame-by-frame against reference silicon.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://play.famemu.aulenor.com/">Play on Famemu Store ↗</a>
-        <a class="btn" href="https://play.famemu.aulenor.com/developers">Developer Portal ↗</a>
-      </div>
-      <div class="hero-links">
-        <a href="https://famemu.aulenor.com/docs/">Docs Hub ↗</a>
-        <a href="state.html">Verification State →</a>
-        <a href="https://github.com/alikatgh/famemu">Open-Source Cores ↗</a>
-      </div>
+  <!-- PLATE 01: HERO + HARDWARE BUS SCHEMATIC -->
+  <section class="plate hero-plate" aria-labelledby="hero-h1">
+    <div class="plate-head">
+      <span>SYS-01 // EMBER HARDWARE FAMILY</span>
+      <span>8-BIT · 16-BIT · 32-BIT · CLEAN-ROOM ZLIB</span>
     </div>
-    <aside class="silicon-ledger" aria-label="Ember verification specifications">
-      <div class="silicon-ledger-head">
-        <span>VERIFICATION LEDGER</span>
-        <span class="silicon-dot">CI-GATED</span>
+    <div class="plate-split">
+      <div class="plate-cell hero-copy-cell">
+        <h1 id="hero-h1">Three cartridge cores.<br>One shared C ABI.</h1>
+        <p class="sub">Clean-room 8-bit, 16-bit, and 32-bit console cores compiled to native silicon and WebAssembly. Every frame is deterministic; every hardware claim is pinned in CI against reference silicon.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://play.famemu.aulenor.com/">Play on Famemu Store ↗</a>
+          <a class="btn" href="state.html">Inspect CI Verification Matrix →</a>
+        </div>
       </div>
-      <dl class="silicon-rows">
-        <div class="silicon-row"><dt>Ember 8 Core</dt><dd>6502 · 256×240 · 5ch APU</dd></div>
-        <div class="silicon-row"><dt>Ember 16 Core</dt><dd>65816 · 8 Modes · 8ch DSP</dd></div>
-        <div class="silicon-row"><dt>Ember 32 Core</dt><dd>32-bit · 320×240 · 60 Hz</dd></div>
-        <div class="silicon-row"><dt>Silicon Divergence</dt><dd class="ok">0.000% (43 frames)</dd></div>
-        <div class="silicon-row"><dt>Golden Test CRCs</dt><dd>66 pinned screens</dd></div>
-        <div class="silicon-row"><dt>License &amp; Runtime</dt><dd>zlib · Native + WASM</dd></div>
-      </dl>
-    </aside>
-  </div>
 
-  <section class="flights" aria-labelledby="flight-title">
-    <h2 id="flight-title">Choose your flight</h2>
-    <p class="lead">Enter advances the briefing. Move with arrows or WASD, fire with Space. Hold C to focus, then release a full meter to trigger your special move. Press X for a bomb.</p>
-    <div>
-      <a href="https://play.famemu.aulenor.com/play/rocket-rush-8"><img src="rocket-rush-8-play.webp" alt="Rocket Rush 8 gameplay on Ember 8"><span class="era-tag">EMBER 8 · 8-BIT · 256×240</span><strong>Rocket Rush 8 ↗</strong><span>Eight formation waves · 64-color palette</span></a>
-      <a href="https://play.famemu.aulenor.com/play/rocket-rush-16"><img src="rocket-rush-16-play.webp" alt="Rocket Rush 16 gameplay on Ember 16"><span class="era-tag">EMBER 16 · 16-BIT · 256×224</span><strong>Rocket Rush 16 ↗</strong><span>Six waves · multi-layer parallax &amp; echo DSP</span></a>
-      <a href="https://play.famemu.aulenor.com/play/rocket-rush-32"><img src="rocket-rush-32-play.webp" alt="Rocket Rush 32 gameplay on Ember 32"><span class="era-tag">EMBER 32 · 32-BIT · 320×240</span><strong>Rocket Rush 32 ↗</strong><span>Armored formations · pierce-charge pulse</span></a>
-    </div>
-  </section>
+      <div class="plate-cell schematic-cell" aria-label="Ember shared hardware bus block diagram">
+        <div class="schematic-caption">
+          <span>FIG 1.0 — SHARED CORE TOPOLOGY</span>
+          <span>60.00 HZ LOCKSTEP</span>
+        </div>
+        <svg class="bus-svg" viewBox="0 0 540 264" role="img" aria-label="Block diagram from Cartridge ROM through CPU, PPU, and Audio DSP to the unified C ABI">
+          <!-- Cartridge input column -->
+          <rect x="12" y="18" width="128" height="46" class="s-box"/>
+          <text x="24" y="37" class="s-lbl">CART .NES</text>
+          <text x="24" y="53" class="s-sub">6502 · 256×240</text>
 
-  <div class="stats">
-    <div class="stat"><b>3</b><span>playable generations</span></div>
-    <div class="stat"><b>0.000%</b><span>divergence vs reference silicon</span></div>
-    <div class="stat"><b>43</b><span>frames verified in lockstep</span></div>
-    <div class="stat"><b>8</b><span>expansion chips on Ember&nbsp;16</span></div>
-    <div class="stat"><b>free</b><span>Ember 8 and Ember 16</span></div>
-    <div class="stat"><b>zlib</b><span>build & ship what you make</span></div>
-  </div>
+          <rect x="12" y="84" width="128" height="46" class="s-box"/>
+          <text x="24" y="103" class="s-lbl">CART .SFC</text>
+          <text x="24" y="119" class="s-sub">65816 · 8 MODES</text>
 
-  <section id="consoles">
-    <h2>Inside the open-source cores</h2>
-    <p class="lead">Both engines expose the same tiny C interface, so the app,
-    the store, and the tools never care which one is running. Pick the era that
-    fits your game.</p>
+          <rect x="12" y="150" width="128" height="46" class="s-box"/>
+          <text x="24" y="169" class="s-lbl">CART .E32</text>
+          <text x="24" y="185" class="s-sub">32-BIT · 320×240</text>
 
-    <div class="grid tier2">
-      <div class="cell">
-        <h3>Ember 8 &nbsp;— the 8-bit era</h3>
-        <p>An 8-bit 6502-family CPU, a 256×240 tile-and-sprite picture with a
-        64-color palette, and five audio channels (two pulse, triangle, noise,
-        and sampled DPCM). Cartridge boards from fixed 32K up to the workhorse
-        bank-switcher with a scanline IRQ counter. Sprite-0 splits, mid-frame
-        scroll, raster HUD bars — all exactly as the hardware did them.</p>
-      </div>
-      <div class="cell">
-        <h3>Ember 16 &nbsp;— the 16-bit era</h3>
-        <p>A 16-bit 65816 with true master-cycle timing, four background layers
-        across eight video modes (rotation and scaling, genuine 512-wide hi-res,
-        per-scanline and mid-scanline raster effects), 128 sprites, and a real
-        audio subsystem: a dedicated sound CPU driving an 8-voice sample DSP with
-        echo. Cartridges can add math, 3-D, decompression, and dual-CPU chips.</p>
-      </div>
-    </div>
-  </section>
+          <!-- Bus lines to Core -->
+          <path d="M140 41 H172 V107 H194 M140 107 H194 M140 173 H172 V107" class="s-wire"/>
+          <circle cx="172" cy="107" r="3" class="s-node"/>
 
-  <section id="how">
-    <h2>How it works</h2>
-    <p class="lead">Start with a cartridge, test its controls and sound in the engine, then review the listing in Famemu Play.</p>
+          <!-- Core execution block -->
+          <rect x="194" y="24" width="154" height="166" class="s-box-hi"/>
+          <text x="208" y="45" class="s-tag">DETERMINISTIC CORE</text>
+          <line x1="194" y1="54" x2="348" y2="54" class="s-div"/>
+          <text x="208" y="76" class="s-lbl">CPU + BUS TIMING</text>
+          <text x="208" y="92" class="s-sub">Cycle-accurate IRQ</text>
+          <line x1="208" y1="104" x2="334" y2="104" class="s-div"/>
+          <text x="208" y="124" class="s-lbl">PPU RASTERIZER</text>
+          <text x="208" y="140" class="s-sub">Mid-scanline splits</text>
+          <line x1="208" y1="152" x2="334" y2="152" class="s-div"/>
+          <text x="208" y="172" class="s-lbl">APU / 8-CH DSP</text>
+          <text x="208" y="184" class="s-sub">48 kHz stereo PCM</text>
 
-    <div class="grid">
-      <div class="cell">
-        <h3>1 · Write a cartridge</h3>
-        <p>Assemble with the mature <code>cc65</code> toolchain against a memory
-        map. Start from the maintained example games and the feature demos —
-        each one boots from reset and exercises one subsystem in ~200 lines.</p>
-      </div>
-      <div class="cell">
-        <h3>2 · Test the real game</h3>
-        <p>Test your image in the browser and the local development tools. Every engine is
-        deterministic: same cartridge, same input, identical frames on every
-        device. That guarantee is what the whole test pipeline is built on.</p>
-      </div>
-      <div class="cell">
-        <h3>3 · Prepare your release</h3>
-        <p>Prepare an original game, accurate screenshots, controls, and release
-        notes. Review the cartridge and its listing before choosing to release.
-        Start with the developer guide for the supported workflow.</p>
+          <!-- Output wire to C ABI -->
+          <path d="M348 107 H386" class="s-wire-hi"/>
+          <polygon points="386,103 394,107 386,111" class="s-arrow"/>
+
+          <!-- Host Targets -->
+          <rect x="394" y="24" width="134" height="166" class="s-box"/>
+          <text x="406" y="45" class="s-tag">SHARED C ABI</text>
+          <line x1="394" y1="54" x2="528" y2="54" class="s-div"/>
+          <text x="406" y="78" class="s-lbl">WASM (Web)</text>
+          <text x="406" y="94" class="s-sub">play.famemu</text>
+          <text x="406" y="122" class="s-lbl">Apple Metal</text>
+          <text x="406" y="138" class="s-sub">iOS · iPad · Mac</text>
+          <text x="406" y="166" class="s-lbl">Android NDK</text>
+          <text x="406" y="182" class="s-sub">Portable .famsave</text>
+
+          <!-- Bottom CI Verification Rail -->
+          <line x1="12" y1="218" x2="528" y2="218" class="s-div"/>
+          <text x="12" y="242" class="s-sub">CI ORACLE GATE:</text>
+          <text x="128" y="242" class="s-lbl">0.000% DIFF (43 LOCKSTEP FRAMES) · 66 CRC GOLDEN SCREENS</text>
+        </svg>
       </div>
     </div>
   </section>
 
-  <section id="honest">
-    <h2>Authenticity you can check</h2>
-    <p class="lead">"Hardware-authentic" is a testable claim here, not a vibe.
-    Every capability the engines advertise is pinned by an automated gate.</p>
-
-    <div class="grid tier2">
-      <div class="cell">
-        <h3>Verified against silicon</h3>
-        <p>The engines render the same test cartridges as a reference
-        implementation of each hardware class, and CI diffs the output
-        frame-by-frame. Current standing: <b>43 lockstep frames and three full
-        gameplay scenarios at 0.000% divergence</b>, plus 66 CRC-pinned golden
-        screens. If a doc claims it, a gate proves it.</p>
-      </div>
-      <div class="cell">
-        <h3>Clean-room, and it shows its work</h3>
-        <p>Every line is original, from public documentation — no dumped chip
-        ROMs, no copyleft emulator code. Reference emulators are used only as
-        test oracles. Every subsystem is implemented and gated; the
-        <a href="state.html">state page</a> tracks exactly how each one is
-        verified, including where a computed table differs from silicon by a
-        couple of low bits.</p>
-      </div>
+  <!-- PLATE 02: PLAYABLE CARTRIDGE CONTACT SHEET -->
+  <section class="plate" id="flights" aria-labelledby="flight-title">
+    <div class="plate-head">
+      <span id="flight-title">CAT-02 // PLAYABLE BENCHMARK CARTRIDGES — ROCKET RUSH TRILOGY</span>
+      <span>ENTER START · WASD MOVE · SPACE FIRE · C FOCUS · X BOMB</span>
+    </div>
+    <div class="cart-matrix">
+      <a class="cart-slot" href="https://play.famemu.aulenor.com/play/rocket-rush-8">
+        <div class="cart-slot-meta"><span>01 / EMBER 8</span><span>.NES · 256×240</span></div>
+        <div class="cart-bezel"><img src="rocket-rush-8-play.webp" alt="Rocket Rush 8 running on Ember 8"></div>
+        <div class="cart-slot-foot">
+          <div><strong>Rocket Rush 8</strong><span>8 waves · 64-color palette · 5ch APU</span></div>
+          <span class="cart-launch">PLAY ↗</span>
+        </div>
+      </a>
+      <a class="cart-slot" href="https://play.famemu.aulenor.com/play/rocket-rush-16">
+        <div class="cart-slot-meta"><span>02 / EMBER 16</span><span>.SFC · 256×224</span></div>
+        <div class="cart-bezel"><img src="rocket-rush-16-play.webp" alt="Rocket Rush 16 running on Ember 16"></div>
+        <div class="cart-slot-foot">
+          <div><strong>Rocket Rush 16</strong><span>6 waves · parallax layers · 8ch echo DSP</span></div>
+          <span class="cart-launch">PLAY ↗</span>
+        </div>
+      </a>
+      <a class="cart-slot" href="https://play.famemu.aulenor.com/play/rocket-rush-32">
+        <div class="cart-slot-meta"><span>03 / EMBER 32</span><span>.E32 · 320×240</span></div>
+        <div class="cart-bezel"><img src="rocket-rush-32-play.webp" alt="Rocket Rush 32 running on Ember 32"></div>
+        <div class="cart-slot-foot">
+          <div><strong>Rocket Rush 32</strong><span>Armored hulls · pierce-charge pulse</span></div>
+          <span class="cart-launch">PLAY ↗</span>
+        </div>
+      </a>
     </div>
   </section>
 
-  <section id="start">
-    <h2>Start building</h2>
-    <p class="lead">Try a game and check your work locally. Sign in to manage releases and publisher keys.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://play.famemu.aulenor.com/developers">Open Developer Portal ↗</a>
-      <a class="btn" href="https://famemu.aulenor.com/docs/">Famemu Docs Hub ↗</a>
-      <a class="btn" href="https://github.com/alikatgh/famemu/blob/main/docs/engines/DEVELOPER_GUIDE.md">Ember Developer Guide</a>
-      <a class="btn" href="https://github.com/alikatgh/famemu/blob/main/docs/engines/API.md">Engine API</a>
+  <!-- PLATE 03: HARDWARE SPECIFICATION DATASHEET -->
+  <section class="plate" id="datasheet" aria-labelledby="spec-title">
+    <div class="plate-head">
+      <span id="spec-title">SPEC-03 // HARDWARE ARCHITECTURE MATRIX</span>
+      <span>CLEAN-ROOM C · NO DUMPED ROMS · DETERMINISTIC REPLAY</span>
+    </div>
+    <div class="table-wrap">
+      <table class="spec-sheet">
+        <thead>
+          <tr>
+            <th>Subsystem</th>
+            <th>Ember 8 (8-bit)</th>
+            <th>Ember 16 (16-bit)</th>
+            <th>Ember 32 (32-bit)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>CPU Core</th>
+            <td>6502-family 8-bit, cycle-stepped</td>
+            <td>65816 16-bit, master-cycle timing</td>
+            <td>32-bit flat-memory cartridge core</td>
+          </tr>
+          <tr>
+            <th>Video Pipeline</th>
+            <td>256×240 tiles &amp; sprites, 64-color palette, sprite-0 &amp; mid-frame scroll</td>
+            <td>256×224 / 512 hi-res, 4 BG layers, 8 video modes, 128 sprites, HDMA raster</td>
+            <td>320×240 RGB framebuffer, hardware sprite blitter</td>
+          </tr>
+          <tr>
+            <th>Audio Hardware</th>
+            <td>5 channels: 2× pulse, triangle, noise, DPCM samples</td>
+            <td>Dedicated sound CPU + 8-voice BRR sample DSP with hardware echo</td>
+            <td>Multi-channel 48 kHz stereo PCM synthesizer</td>
+          </tr>
+          <tr>
+            <th>Cartridge Silicon</th>
+            <td>Fixed 32K up to bank-switchers with scanline IRQ counters</td>
+            <td>8 expansion chips: math, 3D transform, decompression, dual-CPU</td>
+            <td>Flat ROM binary + portable <code>.famsave</code> snapshots</td>
+          </tr>
+          <tr>
+            <th>CI Oracle Gate</th>
+            <td>43 lockstep frames at 0.000% divergence + golden CRCs</td>
+            <td>66 CRC-pinned golden screens + 3 full gameplay lockstep scenarios</td>
+            <td>Deterministic rewind &amp; 2P lockstep replay tests</td>
+          </tr>
+          <tr>
+            <th>License &amp; Format</th>
+            <td>zlib open source · <code>.nes</code> (<code>cc65</code>)</td>
+            <td>zlib open source · <code>.sfc</code> (<code>cc65</code> / <code>ca65</code>)</td>
+            <td>Famemu runtime · <code>.e32</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PLATE 04: SHARED C ABI + DIRECT REPOSITORY LINKS -->
+  <section class="plate" id="abi" aria-labelledby="abi-title">
+    <div class="plate-head">
+      <span id="abi-title">ABI-04 // SHARED HOST INTERFACE &amp; SOURCE LINKS</span>
+      <span>ONE INTERFACE FOR WEB, IOS, MACOS &amp; ANDROID</span>
+    </div>
+    <div class="plate-split abi-split">
+      <div class="plate-cell abi-code-cell">
+        <pre><code><span class="c">/* Shared deterministic C ABI (Ember 8, 16 &amp; 32) */</span>
+<span class="k">int</span>      ember_load(<span class="k">const uint8_t</span> *rom, <span class="k">size_t</span> len);
+<span class="k">void</span>     ember_step(<span class="k">uint16_t</span> p1_mask, <span class="k">uint16_t</span> p2_mask);
+<span class="k">const</span> <span class="k">uint32_t</span> *ember_framebuffer(<span class="k">int</span> *out_w, <span class="k">int</span> *out_h);
+<span class="k">size_t</span>   ember_audio_read(<span class="k">int16_t</span> *stereo_pcm, <span class="k">size_t</span> frames);
+<span class="k">int</span>      ember_save_state(<span class="k">uint8_t</span> *buf, <span class="k">size_t</span> cap);</code></pre>
+      </div>
+      <div class="plate-cell abi-links-cell">
+        <p class="abi-note">Every line is original clean-room code written from public hardware documentation. Reference implementations are used strictly as frame-diff test oracles in CI—including documenting every known low-bit table delta in the state matrix.</p>
+        <ul class="link-ledger">
+          <li><a href="state.html"><span>Subsystem Verification Matrix</span><span>state.html →</span></a></li>
+          <li><a href="https://github.com/alikatgh/famemu/blob/main/docs/engines/DEVELOPER_GUIDE.md"><span>Ember Developer Guide</span><span>GitHub ↗</span></a></li>
+          <li><a href="https://github.com/alikatgh/famemu/blob/main/docs/engines/API.md"><span>C Engine API Reference</span><span>GitHub ↗</span></a></li>
+          <li><a href="https://github.com/alikatgh/famemu/blob/main/docs/engines/HERITAGE.md"><span>Heritage &amp; Clean-Room Policy</span><span>GitHub ↗</span></a></li>
+          <li><a href="https://play.famemu.aulenor.com/developers"><span>Famemu Developer Portal</span><span>play.famemu ↗</span></a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -224,9 +280,9 @@
 
 <footer class="site">
   <div class="wrap">
-    <span>Ember 8 / Ember 16 / Ember 32 — part of the <a href="https://famemu.aulenor.com/">famemu</a> platform.</span>
-    <span><a href="https://play.famemu.aulenor.com/">Game Store ↗</a> · <a href="https://famemu.aulenor.com/docs/">Docs ↗</a> · <a href="https://play.famemu.aulenor.com/developers">Developer Portal ↗</a> · <a href="https://wick.aulenor.com/">Wick ↗</a></span>
-    <span><a href="https://github.com/alikatgh/famemu/blob/main/docs/engines/HERITAGE.md">Heritage &amp; clean-room policy</a></span>
+    <span>Ember 8 / 16 / 32 — part of <a href="https://famemu.aulenor.com/">famemu</a></span>
+    <span><a href="https://play.famemu.aulenor.com/">Game Store ↗</a> · <a href="https://play.famemu.aulenor.com/modes">Modes ↗</a> · <a href="https://famemu.aulenor.com/docs/">Docs ↗</a> · <a href="https://wick.aulenor.com/">Wick ↗</a></span>
+    <span><a href="state.html">CI State</a> · <a href="https://github.com/alikatgh/famemu">Source ↗</a></span>
   </div>
 </footer>
 
