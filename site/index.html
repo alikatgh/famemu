@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ember — fantasy consoles with real-hardware soul</title>
-<meta name="description" content="Ember 8 and Ember 16 are free, open-source game engines with the exact constraints of classic 8-bit and 16-bit console hardware. Write a real cartridge with a standard toolchain; publish it on the famemu store.">
+<meta name="description" content="Play Rocket Rush on three generations of Ember. Explore the open-source Ember 8 and Ember 16 engines.">
 <link rel="canonical" href="https://ember.famemu.aulenor.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ember — fantasy consoles with real-hardware soul">
-<meta property="og:description" content="Free, open-source 8-bit and 16-bit game engines with hardware-authentic behavior, verified pixel-for-pixel. Write a cartridge; ship it on the famemu store.">
+<meta property="og:description" content="Play Rocket Rush on three generations of Ember. Explore the open-source Ember 8 and Ember 16 engines.">
 <meta property="og:url" content="https://ember.famemu.aulenor.com/">
 <meta property="og:image" content="https://ember.famemu.aulenor.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ember.famemu.aulenor.com/og.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=atelier-1">
 <script>
   const saved = localStorage.getItem("ember-theme");
   if (saved) document.documentElement.dataset.theme = saved;
@@ -26,52 +26,113 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="./"><img class="brandmark" src="favicon.svg" width="20" height="20" alt=""> ember</a>
-    <nav class="top">
+    <div class="header-bar">
+      <a class="brand" href="./"><img class="brandmark" src="favicon.svg" width="20" height="20" alt=""> ember</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">Theme</button>
+    </div>
+    <details class="site-menu" open>
+      <summary>Menu <svg class="menu-icon" viewBox="0 0 18 18" aria-hidden="true"><path class="menu-open" d="M3 4h12M3 9h12M3 14h12"/><path class="menu-close" d="m4 4 10 10M14 4 4 14"/></svg></summary>
+      <nav class="top" aria-label="Main navigation">
       <a href="#consoles">Consoles</a>
       <a href="#how">How it works</a>
       <a href="state.html">State</a>
       <a href="https://play.famemu.aulenor.com/">Game Store ↗</a>
+      <a href="https://play.famemu.aulenor.com/modes">Modes &amp; Maker ↗</a>
       <a href="https://famemu.aulenor.com/docs/">Docs ↗</a>
       <a href="https://play.famemu.aulenor.com/developers">Developer Portal ↗</a>
       <a href="https://github.com/alikatgh/famemu">Source</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">theme</button>
-    </nav>
+      </nav>
+    </details>
   </div>
 </header>
 
-<div class="wrap">
+<script>
+(() => {
+  const menu = document.querySelector(".site-menu");
+  const summary = menu.querySelector("summary");
+  const nav = menu.querySelector("nav");
+  const compact = matchMedia("(max-width: 1050px)");
+  const syncMenu = () => {
+    const focused = document.activeElement;
+    menu.open = !compact.matches;
+    if (compact.matches && menu.contains(focused)) summary.focus();
+    else if (!compact.matches && focused === summary) nav.querySelector("a").focus();
+  };
+  // Keep links available without scripts; enhance the narrow layout on load.
+  syncMenu();
+  compact.addEventListener("change", syncMenu);
+  menu.addEventListener("keydown", event => {
+    if (event.key === "Escape" && compact.matches && menu.open) {
+      event.preventDefault();
+      menu.open = false;
+      summary.focus();
+    }
+  });
+  nav.addEventListener("click", event => {
+    const link = event.target.closest("a[href]");
+    if (compact.matches && link && link.hash) menu.open = false;
+  });
+})();
+</script>
 
-  <div class="hero">
-    <p class="kicker">Two fantasy consoles · one free engine family</p>
-    <h1>Real cartridges.<br>Real <em>hardware</em> soul.</h1>
-    <p class="sub">Ember 8 and Ember 16 are open-source game engines with the
-    exact constraints of classic 8-bit and 16-bit consoles. You write a genuine
-    cartridge image with a standard 6502 / 65816 toolchain. It runs on iPhone,
-    iPad, and Mac — and ships on the famemu store. The constraints aren't a
-    filter over modern code; they're the medium, and they behave like silicon.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://play.famemu.aulenor.com/">Play on Famemu Store ↗</a>
-      <a class="btn" href="https://play.famemu.aulenor.com/developers">Publish Cartridge &amp; API Keys ↗</a>
-      <a class="btn" href="https://famemu.aulenor.com/docs/">Docs Hub ↗</a>
-      <a class="btn" href="state.html">Engine State</a>
+<main class="wrap" id="main">
+
+  <div class="hero hero-lab">
+    <div>
+      <p class="kicker">FAMEMU SILICON LAB / EMBER 8 · 16 · 32</p>
+      <h1>Build for the<br>cartridge era.</h1>
+      <p class="sub">Fly the same mission across three clean-room hardware generations. Every Ember core shares one tiny C interface and is verified frame-by-frame against reference silicon.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://play.famemu.aulenor.com/">Play on Famemu Store ↗</a>
+        <a class="btn" href="https://play.famemu.aulenor.com/developers">Developer Portal ↗</a>
+      </div>
+      <div class="hero-links">
+        <a href="https://famemu.aulenor.com/docs/">Docs Hub ↗</a>
+        <a href="state.html">Verification State →</a>
+        <a href="https://github.com/alikatgh/famemu">Open-Source Cores ↗</a>
+      </div>
     </div>
+    <aside class="silicon-ledger" aria-label="Ember verification telemetry">
+      <div class="silicon-ledger-head">
+        <span>HARDWARE VERIFICATION LEDGER</span>
+        <span class="silicon-dot">LOCKSTEP</span>
+      </div>
+      <dl class="silicon-rows">
+        <div class="silicon-row"><dt>Ember 8 Core</dt><dd>6502 · 256×240 · 5ch APU</dd></div>
+        <div class="silicon-row"><dt>Ember 16 Core</dt><dd>65816 · 8 Modes · 8ch DSP</dd></div>
+        <div class="silicon-row"><dt>Ember 32 Core</dt><dd>32-bit · 320×240 · 60 Hz</dd></div>
+        <div class="silicon-row"><dt>Silicon Divergence</dt><dd class="ok">0.000% (43 frames)</dd></div>
+        <div class="silicon-row"><dt>Golden Test CRCs</dt><dd>66 pinned screens</dd></div>
+        <div class="silicon-row"><dt>License &amp; Runtime</dt><dd>zlib · Native + WASM</dd></div>
+      </dl>
+    </aside>
   </div>
 
+  <section class="flights" aria-labelledby="flight-title">
+    <h2 id="flight-title">Choose your flight</h2>
+    <p class="lead">Enter advances the briefing. Move with arrows or WASD, fire with Space. Hold C to focus, then release a full meter to trigger your special move. Press X for a bomb.</p>
+    <div>
+      <a href="https://play.famemu.aulenor.com/play/rocket-rush-8"><img src="rocket-rush-8-play.webp" alt="Rocket Rush 8 gameplay on Ember 8"><span class="era-tag">EMBER 8 · 8-BIT · 256×240</span><strong>Rocket Rush 8 ↗</strong><span>Eight formation waves · 64-color palette</span></a>
+      <a href="https://play.famemu.aulenor.com/play/rocket-rush-16"><img src="rocket-rush-16-play.webp" alt="Rocket Rush 16 gameplay on Ember 16"><span class="era-tag">EMBER 16 · 16-BIT · 256×224</span><strong>Rocket Rush 16 ↗</strong><span>Six waves · multi-layer parallax &amp; echo DSP</span></a>
+      <a href="https://play.famemu.aulenor.com/play/rocket-rush-32"><img src="rocket-rush-32-play.webp" alt="Rocket Rush 32 gameplay on Ember 32"><span class="era-tag">EMBER 32 · 32-BIT · 320×240</span><strong>Rocket Rush 32 ↗</strong><span>Armored formations · pierce-charge pulse</span></a>
+    </div>
+  </section>
+
   <div class="stats">
-    <div class="stat"><b>2</b><span>consoles: 8-bit & 16-bit</span></div>
+    <div class="stat"><b>3</b><span>playable generations</span></div>
     <div class="stat"><b>0.000%</b><span>divergence vs reference silicon</span></div>
     <div class="stat"><b>43</b><span>frames verified in lockstep</span></div>
     <div class="stat"><b>8</b><span>expansion chips on Ember&nbsp;16</span></div>
-    <div class="stat"><b>free</b><span>engines, open source, forever</span></div>
+    <div class="stat"><b>free</b><span>Ember 8 and Ember 16</span></div>
     <div class="stat"><b>zlib</b><span>build & ship what you make</span></div>
   </div>
 
   <section id="consoles">
-    <h2>Two consoles, one contract</h2>
+    <h2>Inside the open-source cores</h2>
     <p class="lead">Both engines expose the same tiny C interface, so the app,
     the store, and the tools never care which one is running. Pick the era that
     fits your game.</p>
@@ -98,8 +159,7 @@
 
   <section id="how">
     <h2>How it works</h2>
-    <p class="lead">The engine is the funnel; the store is the business. The
-    code is free so anyone can build on it — the catalog and curation are ours.</p>
+    <p class="lead">Start with a cartridge, test its controls and sound in the engine, then review the listing in Famemu Play.</p>
 
     <div class="grid">
       <div class="cell">
@@ -109,16 +169,16 @@
         each one boots from reset and exercises one subsystem in ~200 lines.</p>
       </div>
       <div class="cell">
-        <h3>2 · Run it anywhere</h3>
-        <p>The famemu app runs your image on iOS and macOS. Every engine is
+        <h3>2 · Test the real game</h3>
+        <p>Test your image in the browser and the local development tools. Every engine is
         deterministic: same cartridge, same input, identical frames on every
         device. That guarantee is what the whole test pipeline is built on.</p>
       </div>
       <div class="cell">
-        <h3>3 · Ship on the store</h3>
-        <p>Submit an original game; it's curated, signed, and sold. Engines
-        stay free; games are the paid catalog. The app is a games platform —
-        it runs store-signed content and your own dev builds, nothing else.</p>
+        <h3>3 · Prepare your release</h3>
+        <p>Prepare an original game, accurate screenshots, controls, and release
+        notes. Review the cartridge and its listing before choosing to release.
+        Start with the developer guide for the supported workflow.</p>
       </div>
     </div>
   </section>
@@ -151,16 +211,16 @@
 
   <section id="start">
     <h2>Start building</h2>
-    <p class="lead">Everything a developer needs is public.</p>
+    <p class="lead">Try a game and check your work locally. Sign in to manage releases and publisher keys.</p>
     <div class="cta">
-      <a class="btn primary" href="https://play.famemu.aulenor.com/developers">Create Publisher API Key ↗</a>
+      <a class="btn primary" href="https://play.famemu.aulenor.com/developers">Open Developer Portal ↗</a>
       <a class="btn" href="https://famemu.aulenor.com/docs/">Famemu Docs Hub ↗</a>
       <a class="btn" href="https://github.com/alikatgh/famemu/blob/main/docs/engines/DEVELOPER_GUIDE.md">Ember Developer Guide</a>
       <a class="btn" href="https://github.com/alikatgh/famemu/blob/main/docs/engines/API.md">Engine API</a>
     </div>
   </section>
 
-</div>
+</main>
 
 <footer class="site">
   <div class="wrap">
