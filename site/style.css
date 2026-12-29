@@ -1,3 +1,25 @@
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("fonts/google-sans-flex.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mona Sans";
+  src: url("fonts/mona-sans.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* lantern site — shared styles.
    Follows ~/.claude/UI_DESIGN_RULES.md: hairline borders, no shadows,
    hierarchy via weight+size, tabular numbers, state never moves geometry. */
@@ -475,12 +497,14 @@ header.site .theme-toggle {
 
 /* ==========================================================================
    FAMEMU DESIGN LANGUAGE — ember.famemu.aulenor.com
-   Apple-native SF Pro & SF Mono · Exposed Technical Spec Sheet · Zero Slop
+   Surgical Open-Source Typography: Mona Sans (Hardware) + Google Sans Flex (Body) + JetBrains Mono (Specs)
    ========================================================================== */
 :root {
   color-scheme: dark;
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Hiragino Sans", system-ui, sans-serif;
-  --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-google: "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Hiragino Sans", system-ui, sans-serif;
+  --font-github: "Mona Sans", -apple-system, BlinkMacSystemFont, "Hiragino Sans", system-ui, sans-serif;
+  --sans: var(--font-google);
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --bg: #101113;
   --bg2: #17181C;
@@ -554,13 +578,14 @@ body {
 }
 header.site .wrap { min-height: 60px; }
 header.site .brand {
-  font-family: var(--sans);
+  font-family: var(--font-github);
   font-weight: 700;
   font-size: 21px;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   color: var(--text);
 }
 header.site nav.top a {
+  font-family: var(--font-github);
   font-size: 13.5px;
   font-weight: 500;
   color: var(--dim);
@@ -598,11 +623,11 @@ header.site .theme-toggle:hover { border-color: var(--text); color: var(--text);
   margin-bottom: 14px;
 }
 .hero h1 {
-  font-family: var(--sans);
+  font-family: var(--font-github);
   font-weight: 700;
   font-size: clamp(38px, 5vw, 62px);
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.036em;
   color: var(--text);
 }
 .hero p.sub {
@@ -614,7 +639,7 @@ header.site .theme-toggle:hover { border-color: var(--text); color: var(--text);
 }
 .cta { margin-top: 24px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .btn {
-  font-family: var(--sans);
+  font-family: var(--font-github);
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -690,10 +715,10 @@ header.site .theme-toggle:hover { border-color: var(--text); color: var(--text);
 
 /* Cartridge Showcase Cards (.flights) */
 section h2 {
-  font-family: var(--sans);
+  font-family: var(--font-github);
   font-weight: 700;
   font-size: clamp(26px, 3vw, 34px);
-  letter-spacing: -0.032em;
+  letter-spacing: -0.03em;
   color: var(--text);
 }
 .flights > div { gap: 18px; }
