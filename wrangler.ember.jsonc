@@ -1,0 +1,12 @@
+{
+  "name": "ember-famemu",
+  "account_id": "4c1e57b6972105286a7aeb46b2b89c78",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "ember.famemu.aulenor.com", "custom_domain": true }
+  ]
+}
